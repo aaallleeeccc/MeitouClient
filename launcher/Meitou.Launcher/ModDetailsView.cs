@@ -33,7 +33,7 @@ static class ModDetailsView
             });
         }
 
-        if (row.Mod.Header is { Dependencies.Count: > 0 } headerInfo) pane.Children.Add(Dependencies(headerInfo.Dependencies, isMet));
+        if (row.Mod.Needs is { Count: > 0 } needs) pane.Children.Add(Dependencies(needs, isMet));
 
         pane.Children.Add(Rule());
         pane.Children.Add(Description(row.Mod.Header?.Description, open));

@@ -1664,7 +1664,7 @@ public sealed partial class MainWindow : Window
     /// Every mod as the dependency rules read it: its code entry with the current tick and its .mod header's dependencies.
     /// </summary>
     List<CodeModEntry> DependencyEntries() =>
-        [.. _mods.Select(m => m.Code with { Enabled = m.Enabled, HeaderDependencies = m.Mod.Header?.Dependencies })];
+        [.. _mods.Select(m => m.Code with { Enabled = m.Enabled, HeaderDependencies = m.Mod.Needs })];
 
     /// <summary>
     /// One graph of the enabled mods' code and .mod header dependencies; the proposed order is shown and applied only when accepted, and is

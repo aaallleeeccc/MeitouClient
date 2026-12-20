@@ -24,6 +24,9 @@ Steamworks. Saves use `%LOCALAPPDATA%\kenshi\save\` unless `User save location=0
    dependencies do not affect runtime order. Unopenable/invalid mods are skipped and collected
    in one ignored-files dialog ([failed files](fcs-mod.md#files-that-fail-to-load)).
 
+**Observed:** a Workshop mod's header can list its own `.mod` file among its dependencies (seen 2026-12-20). Meitou's launcher (sort, checks
+and details pane) leaves that entry out (`ModInfo.Needs`).
+
 `mods.cfg`: text-mode lines up to 999 characters, CRLF accepted, empty lines skipped, **no
 trimming**. First character `#`, `/`, `;` means comment. Suffix after last dot must equal
 case-sensitive `mod`; preceding text is the name. Ignore Newwworld/Dialogue/rebirth; `.base`

@@ -299,7 +299,7 @@ public static class ModList
     static HashSet<ModInfo> DependedOn(ModInfo mod, Dictionary<string, ModInfo> byName)
     {
         var deps = new HashSet<ModInfo>();
-        foreach (var dependency in mod.Header?.Dependencies ?? [])
+        foreach (var dependency in mod.Needs)
             if (byName.TryGetValue(DependencyName(dependency), out var other) && other != mod) deps.Add(other);
         return deps;
     }
@@ -432,6 +432,11 @@ public sealed class ModInfo(string name, string path, ModSource source)
             return _header;
         }
     }
+
+    /// <summary>
+    /// The header's dependencies with any entry naming this mod itself left out (a header can list its own file); empty without a header.
+    /// </summary>
+    public IReadOnlyList<string> Needs => [.. (Header?.Dependencies ?? []).Where(dependency => ModList.DependencyName(dependency) != Name)];
 }
 
 /// <summary>
