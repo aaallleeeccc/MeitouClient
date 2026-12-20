@@ -1,6 +1,7 @@
 using System.Reflection;
 using System.Reflection.Emit;
 using Meitou.Content;
+using Meitou.Data.Fcs;
 using Meitou.Modding;
 
 namespace Meitou.Tests.Modding;
@@ -157,5 +158,21 @@ public class ModDependencyTests
         Assert.Contains("old.dll is missing", host.Refused["Twin"]);   // past the id check, to its (absent) code
         Assert.Contains("x.dll is missing", host.Refused["X"]);
         Assert.Contains("needs Twin ('old'), which is refused: old.dll is missing", host.Refused["Needy"]);
+    }
+
+    /// <summary>
+    /// A header that lists the mod's own file (seen on a Workshop upload) keeps every other entry and drops that one, so the launcher's
+    /// details pane shows no unmet dependency on the mod itself.
+    /// </summary>
+    [Fact]
+    public void A_header_naming_its_own_mod_leaves_that_entry_out()
+    {
+        using var mods = new ModsFolder();
+        var self = mods.Add("Self", Manifest("self"));
+        var file = new FcsFile();
+        file.Dependencies.AddRange(["gamedata.base", "Other.mod", "Self.mod"]);
+        FcsWriter.WriteFile(file, self.Path);
+
+        Assert.Equal(["gamedata.base", "Other.mod"], self.Needs);
     }
 }
